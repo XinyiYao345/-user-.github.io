@@ -1,0 +1,102 @@
+<!--
+References:
+
+1. Yang, J(2024). Ethical Issues in Memory Modification Technology: A Scoping Review.
+2. González-Márquez, C(2023). Neuromodulation and Memory: Exploring Ethical Ramifications in Memory Modification Treatment via Implantable Neurotechnologies.
+3. Katirai, A(2023). Ethical Considerations in Emotion Recognition Technologies: A Review of the Literature.
+4. Mai, R(2022). Consumer Behavior in Augmented Shopping Reality: A Review, Synthesis, and Research Agenda.
+5. Illouz, E. (2017). Emotions as Commodities: Capitalism, Consumption and Authenticity. Routledge.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fragments of Emotions - Welcome</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+<body>
+
+
+
+
+  <div class="container with-images">
+    <div class="side-image left-image">
+    <img src="1.JPG" alt="Left Decoration" />
+  </div>
+
+    <section id="auth-section" class="screen active">
+      <h1>Fragments of Emotions</h1>
+      <p class="welcome-text">
+        Step inside the Emotion Experience Center.<br>
+        Choose your path: Login, Sign Up, or Continue as Guest.<br>
+        <span class="mystery">What will you discover?</span>
+      </p>
+      <div class="form-toggle">
+        <button id="loginToggle" class="start-btn active">Login</button>
+        <button id="signupToggle" class="start-btn">Sign Up</button>
+      </div>
+      <form id="loginForm" class="auth-form">
+        <input type="text" placeholder="Username" required />
+        <input type="password" placeholder="Password" required />
+        <button type="submit" class="start-btn">Login</button>
+      </form>
+      <form id="signupForm" class="auth-form hidden">
+        <input type="text" placeholder="Username" required />
+        <input type="email" placeholder="Email" required />
+        <input type="password" placeholder="Password" required />
+        <button type="submit" class="start-btn">Sign Up</button>
+      </form>
+      <div id="authMessage"></div>
+      <div class="homepage-links">
+        <a href="game.html" class="start-btn pulse guest-btn">Continue as Guest</a>
+        <a href="story.html" class="start-btn story-btn" title="Unlock the hidden story...">Read Story Journey</a>
+      </div>
+    </section>
+
+
+     <div class="side-image right-image">
+    <img src="2.JPG" alt="Right Decoration" />
+  </div>
+  </div>
+
+
+
+
+
+  <script>
+    const loginToggle = document.getElementById('loginToggle');
+    const signupToggle = document.getElementById('signupToggle');
+    const loginForm = document.getElementById('loginForm');
+    const signupForm = document.getElementById('signupForm');
+    const authMessage = document.getElementById('authMessage');
+
+    loginToggle.onclick = () => {
+      loginForm.classList.remove('hidden');
+      signupForm.classList.add('hidden');
+      loginToggle.classList.add('active');
+      signupToggle.classList.remove('active');
+      authMessage.textContent = '';
+    };
+    signupToggle.onclick = () => {
+      signupForm.classList.remove('hidden');
+      loginForm.classList.add('hidden');
+      signupToggle.classList.add('active');
+      loginToggle.classList.remove('active');
+      authMessage.textContent = '';
+    };
+
+    loginForm.onsubmit = e => {
+      e.preventDefault();
+      authMessage.textContent = "Welcome back! Redirecting...";
+      setTimeout(() => window.location.href = "game.html", 1200);
+    };
+    signupForm.onsubmit = e => {
+      e.preventDefault();
+      authMessage.textContent = "Sign up successful! Redirecting...";
+      setTimeout(() => window.location.href = "game.html", 1200);
+    };
+  </script>
+</body>
+</html>
