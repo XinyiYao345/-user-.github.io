@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fragments of Feeling: Emotional Quest</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <section class="screen active">
+      <h1>Fragments of Emotions: Memory Quest</h1>
+      <div class="btn-group">
+        <button class="start-btn" onclick="selectEmotion('sadness')">Sadness</button>
+        <button class="start-btn" onclick="selectEmotion('joy')">Joy</button>
+        <button class="start-btn" onclick="selectEmotion('fear')">Fear</button>
+      </div>
+      <div class="filter-switch">
+        <label>
+          <input type="checkbox" id="filterToggle" />
+          <span class="slider"></span>
+        </label>
+        <span class="label-text" id="filterLabel">Realism</span>
+      </div>
+      <div id="emotionScene" class="game-area"></div>
+      <a href="index.html" class="nav-btn">Back to Home</a>
+    </section>
+  </div>
+  <div id="popup" class="popup hidden">
+    <div class="popup-content" id="popupContent"></div>
+  </div>
+
+
+
+
+<div class="media-container">
+  <button class="start-btn" onclick="playAudio()">Listen to the Audio</button>
+  <button class="start-btn" onclick="pauseAudio()">Pause Audio</button>
+</div>
+<audio id="myAudio" src="game.m4a"></audio>
+<script>
+  const audio = document.getElementById('myAudio');
+  
+  function playAudio() {
+    audio.volume = 1;
+    audio.muted = false;
+    audio.play().then(() => {
+      console.log('Audio is playing');
+    }).catch(err => {
+      console.error('Audio play failed:', err);
+      alert('Audio play failed: ' + err.message);
+    });
+  }
+
+  function pauseAudio() {
+    audio.pause();
+    console.log('Audio paused');
+  }
+</script>
+
+
+
+
+
+  <div id="game-media-popup" class="popup hidden">
+    <div class="popup-content" id="gameMediaContent"></div>
+  </div>
+  <script>
+    const emotions = {
+      sadness: {
+        text: `The <span class="fragment" data-info="A rainy memory from childhood.">rain</span> fell softly. 
+               You notice a <span class="fragment" data-info="A faded photograph, hinting at loss.">photograph</span> on the ground.`,
+        filterText: `The <span class="fragment" data-info="Rain brings renewal.">rain</span> felt refreshing. 
+                     You notice a <span class="fragment" data-info="Photographs preserve joy.">photograph</span> on the ground.`,
+        color: "#4e54c8"
+      },
+      joy: {
+        text: `Laughter echoes. A <span class="fragment" data-info="A balloon, symbol of celebration.">balloon</span> floats by. 
+               You spot a <span class="fragment" data-info="A friend waving, inviting you to join.">friend</span>.`,
+        filterText: `Laughter heals. A <span class="fragment" data-info="Balloons lift spirits.">balloon</span> floats by. 
+                     You spot a <span class="fragment" data-info="Friendship is a treasure.">friend</span>.`,
+        color: "#4ecdc4"
+      },
+      fear: {
+        text: `Shadows move. A <span class="fragment" data-info="A locked door, hiding secrets.">door</span> creaks. 
+               You hear a <span class="fragment" data-info="A whisper, uncertain and chilling.">whisper</span>.`,
+        filterText: `Shadows challenge. A <span class="fragment" data-info="Doors open to new paths.">door</span> creaks. 
+                     You hear a <span class="fragment" data-info="Whispers spark curiosity.">whisper</span>.`,
+        color: "#8338ec"
+      }
+    };
+
+    let currentEmotion = null;
+    let filterOptimism = false;
+
+    function selectEmotion(emotion) {
+      currentEmotion = emotion;
+      renderScene();
+    }
+
+    document.getElementById('filterToggle').addEventListener('change', function() {
+      filterOptimism = this.checked;
+      document.getElementById('filterLabel').textContent = filterOptimism ? 'Optimism' : 'Realism';
+      renderScene();
+    });
+
+    function renderScene() {
+      if (!currentEmotion) return;
+      const scene = emotions[currentEmotion];
+      document.getElementById('emotionScene').innerHTML = `
+        <div style="background:${scene.color};padding:1.5rem;border-radius:12px;">
+          <p>${filterOptimism ? scene.filterText : scene.text}</p>
+          <button class="start-btn" onclick="showPuzzle()">Solve Puzzle</button>
+        </div>
+      `;
+      
+      document.querySelectorAll('.fragment').forEach(el => {
+        el.onclick = function() {
+          showPopup(el.getAttribute('data-info'));
+        };
+      });
+    }
+
+    function showPopup(info) {
+      document.getElementById('popupContent').textContent = info;
+      document.getElementById('popup').classList.remove('hidden');
+      document.getElementById('popup').onclick = function() {
+        document.getElementById('popup').classList.add('hidden');
+      };
+    }
+
+    function showPuzzle() {
+      document.getElementById('popupContent').innerHTML = `
+        <strong>Puzzle:</strong> Click the correct sequence: <br>
+        <button onclick="solvePuzzle(1)">A</button>
+        <button onclick="solvePuzzle(2)">B</button>
+        <button onclick="solvePuzzle(3)">C</button>
+      `;
+      document.getElementById('popup').classList.remove('hidden');
+      window.puzzleStep = 0;
+
+
+
+       document.getElementById('btnA').onclick = () => solvePuzzle(1);
+  document.getElementById('btnB').onclick = () => solvePuzzle(2);
+  document.getElementById('btnC').onclick = () => solvePuzzle(3);
+    }
+
+function solvePuzzle(step) {
+  if (step === window.puzzleStep + 1) {
+    window.puzzleStep++;
+    if (window.puzzleStep === 3) {
+      document.getElementById('popupContent').innerHTML = `
+        <p>🎉 Puzzle solved! Next section unlocked.</p>
+        <button onclick="closePopup()">Close</button>
+      `;
+    } else {
+      document.getElementById('popupContent').innerHTML = `
+        <p>Correct! Now click the next button in the sequence.</p>
+        <button onclick="showPuzzle()">Continue</button>
+      `;
+    }
+  } else {
+    document.getElementById('popupContent').innerHTML = `
+      <p>Wrong sequence. Try again from the start.</p>
+      <button onclick="showPuzzle()">Retry</button>
+    `;
+    window.puzzleStep = 0;
+  }
+}
+
+function closePopup() {
+  document.getElementById('popup').classList.add('hidden');
+  document.getElementById('popupContent').innerHTML = '';
+}
+
+    function showGameVideo() {
+      document.getElementById('gameMediaContent').innerHTML = `
+        <video controls autoplay width="320">
+          <source src="gamevideo.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <br><button class="start-btn" onclick="closeGameMedia()">Close</button>
+      `;
+      document.getElementById('game-media-popup').classList.remove('hidden');
+    }
+    function showGameAudio() {
+      document.getElementById('gameMediaContent').innerHTML = `
+        <audio controls autoplay>
+          <source src="gameaudio.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+        <br><button class="start-btn" onclick="closeGameMedia()">Close</button>
+      `;
+      document.getElementById('game-media-popup').classList.remove('hidden');
+    }
+    function closeGameMedia() {
+      document.getElementById('game-media-popup').classList.add('hidden');
+      document.getElementById('gameMediaContent').innerHTML = '';
+    }
+  </script>
+  </script></body>
+</body></html>
+</html>
+
+
+

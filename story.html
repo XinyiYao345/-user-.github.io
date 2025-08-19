@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fragments of emotions - Story Journey</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Pacifico&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+</head>
+<body>
+  <div id="particles-js"></div>
+  <div class="container story-center">
+    <section id="story-container" class="screen animated-story">
+      <div class="story-logo">
+        <span>🧩</span>
+        <span class="story-title">Fragments of Emotions</span>
+      </div>
+      <h2>🌈 Story Journey</h2>
+      <div class="story-divider"></div>
+      <button class="start-btn" onclick="showStoryPartOne()">Begin Story Journey</button>
+      <a href="index.html" class="nav-btn">Back to Home</a>
+    </section>
+  </div>
+ 
+<div class="media-bottom">
+  <button class="start-btn" onclick="openVideoModal()">Play Video</button>
+  <button class="start-btn" onclick="playAudio()">Play Audio</button>
+  <button class="start-btn" onclick="pauseAudio()">Pause Audio</button>
+</div>
+
+<div id="videoModal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; 
+  background: rgba(0,0,0,0.7); justify-content:center; align-items:center; z-index:1000;">
+  <div style="position:relative; background:#000; padding:10px; border-radius:8px; max-width:90vw; max-height:80vh; margin:auto;">
+    <video id="Video" width="640" controls>
+      <source src="video.MOV" type="video/mp4" />
+    </video>
+    <button style="position:absolute; top:5px; right:5px; font-size:24px; background:none; border:none; color:#fff; cursor:pointer;" onclick="closeVideoModal()">×</button>
+  </div>
+</div>
+
+<audio id="Audio" src="story.mp3"></audio>
+
+<script>
+  const video = document.getElementById('Video');
+  const audio = document.getElementById('Audio');
+  const modal = document.getElementById('videoModal');
+
+  function openVideoModal() {
+    modal.style.display = 'flex';
+    video.play();               
+    }
+
+  function closeVideoModal() {
+    video.pause();               
+    video.currentTime = 0;         
+    modal.style.display = 'none';  
+  }
+
+  function playVideo() {
+    if(modal.style.display !== 'flex') {
+      openVideoModal();
+    } else {
+      video.play();
+    }
+  }
+
+
+  function playAudio() {
+    audio.play();
+  }
+
+  function pauseAudio() {
+    audio.pause();
+  }
+</script>
+
+  <div id="media-popup" class="popup hidden">
+    <div class="popup-content" id="mediaContent"></div>
+  </div>
+  <div id="story-popup" class="popup hidden">
+    <div class="popup-content" id="storyPopupContent"></div>
+  </div>
+  <script>
+    particlesJS("particles-js", {
+      "particles": {
+        "number": { "value": 60, "density": { "enable": true, "value_area": 800 } },
+        "color": { "value": ["#8338ec", "#4ecdc4", "#3a86ff", "#ff4b5c"] },
+        "shape": { "type": "circle" },
+        "opacity": { "value": 0.7, "random": true },
+        "size": { "value": 4, "random": true },
+        "line_linked": { "enable": false },
+        "move": { "enable": true, "speed": 2, "direction": "none", "random": true, "straight": false, "out_mode": "out" }
+      },
+      "interactivity": {
+        "detect_on": "canvas",
+        "events": {
+          "onhover": { "enable": true, "mode": "repulse" },
+          "onclick": { "enable": true, "mode": "push" }
+        },
+        "modes": {
+          "repulse": { "distance": 80, "duration": 0.4 },
+          "push": { "particles_nb": 4 }
+        }
+      },
+      "retina_detect": true
+    });
+    function showVideo() {
+      document.getElementById('mediaContent').innerHTML = `
+        <video controls autoplay width="320">
+          <source src="secret.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <br><button class="start-btn" onclick="closeMedia()">Close</button>
+      `;
+      document.getElementById('media-popup').classList.remove('hidden');
+    }
+    function showAudio() {
+      document.getElementById('mediaContent').innerHTML = `
+        <audio controls autoplay>
+          <source src="hidden.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+        <br><button class="start-btn" onclick="closeMedia()">Close</button>
+      `;
+      document.getElementById('media-popup').classList.remove('hidden');
+    }
+    function closeMedia() {
+      document.getElementById('media-popup').classList.add('hidden');
+      document.getElementById('mediaContent').innerHTML = '';
+    }
+    function showStoryPartOne() {
+      document.getElementById('storyPopupContent').innerHTML = `
+        <h3>🌧️ Section 1 - the entrance</h3>
+        <p>Mayer stands quietly beneath the neon lights of “Fragments of Emotions”, a sanctuary in the heart of a new city in the year 2070. This is not an ordinary shop, where emotions are commodities, meticulously extracted, refined, and sold to those seeking experiences beyond nature. While the city outside was teeming with mechanical life and human ambition, within, an elusive presence permeated the air: raw emotion. </p>
+
+<p>For years, Mayer's life has followed a routine - a secure and predictable one. However, beneath the surface, she yearned for something deeper than mere survival. Today, she decides to break free from the ordinary. As she reached the entrance, her heart raced, her gaze fixed on two gleaming doors: the Realist and the Optimist. </p>
+
+<p>Each door promises a unique journey. Realists offer unvarnished truths and the emotions that define human struggle and resilience. Optimists, by contrast, promise hope, joy, and dreams in the face of harsh reality. Choosing an emotion is not just about purchasing a sentiment, but about choosing a lens through which to view the world. 
+
+<p>Mayer hesitated, feeling the weight of the choice. Ultimately, curiosity triumphed over caution, and she stepped forward, ready to open the door to her future. 
+...</p>
+        <button class="next-btn" onclick="showPartTwo()">Next</button>
+      `;
+      document.getElementById('story-popup').classList.remove('hidden');
+    }
+    function showPartTwo() {
+      document.getElementById('storyPopupContent').innerHTML = `
+        <h3>✨ Section 2 - A Realist's Embrace</h3>
+        <p>Mayer crosses the threshold into a room bathed in a cool blue light. Rows of delicate glass bottles line the walls, each emitting a faint glow, holding emotions distilled from countless lives: sorrow, loss, strength, despair. This is the realm of the realist: a world that unabashedly embraces the complexity of life. </p>
+
+<p>She carefully reaches for a small bottle labeled "Sadness". The glass feels cool to the touch, and as she uncorks it, a surge of intense feeling washes over her. Childhood memories flood back. The pain of losing a loved one, the sting of failing an exam, the quiet nights spent battling loneliness. Unlike before, Mayer does not try to push these feelings away. Instead, she lets them wash over her, feeling the heaviness and depth of human suffering. </p>
+
+<p>However, within sadness lies a strange beauty, a quiet strength born of enduring suffering, a resilience that confronts reality. Mayer realizes that sadness is not weakness, but a fundamental part of life. Embracing this emotion is like standing firm in a storm, unshaken by fleeting illusions. </p>
+
+<p>The memories are constantly washed over, a constant reminder to Mayer that living fully means acknowledging both light and shadow. Life's richness lies not in avoiding pain, but in experiencing it, learning with each step, and growing. 
+</p>
+        <button class="next-btn" onclick="showPartThree()">Next</button>
+      `;
+    }
+    function showPartThree() {
+      document.getElementById('storyPopupContent').innerHTML = `
+        <h3>🎉 Section 3 - The Optimist's Glow</h3>
+        <p>Mayer shuns the cold gaze of the Realists and enters the warm embrace of the Optimists' Room. A golden glow fills the space, vibrant colors, and glittering vials, filled with laughter, hope, and inspiration. It is a world of possibilities. A refuge from the harsh realities of reality, a place where dreams can take flight. </p>
+        
+<p>She picks up a vial of "Joy." Golden sparks dance within, and a surge of warmth washes over Mayer. She cannot help but recall afternoons spent in the sun with friends, the passion of her first love, and the longing for a new beginning. This emotion is like a balm, relieving her worries and filling her with lightness and hope. </p>
+
+<p>However, even in this joy, Mayer senses a warning. Living solely in optimism can blind her to the harsher realities of the world. Hope is powerful but fragile. If you hold fast without a solid foundation, it will crumble under pressure. </p>
+
+<p>Despite this, Mayer allows herself to savor the joy a little longer. She discovers that optimism is not a denial of pain; the two aren't mutually exclusive. Rather, it is a belief that even in darkness, light will eventually emerge. It is the spark that drives change, innovation, and the unyielding drive of the human spirit to create a better tomorrow. </p>
+        <button class="next-btn" onclick="showPartFour()">Next</button>
+      `;
+    }
+    function showPartFour() {
+      document.getElementById('storyPopupContent').innerHTML = `
+        <h3>🌟 Section 4 - The Choice Beyond - A Mirror to Our Future</h3>
+        <p>As Mayer's journey nears its end, she encounters the emotional marketplace, where bottles of emotion are being packaged and sold like commodities. This technology promises an escape from pain and boredom, but it has also raised troubling questions. When emotions become products, what becomes of authentic human experience? Mayer's journey reflects a future where technology blurs the lines between real and artificial feelings. </p>
+
+<p>Through video, text, and sound, the story balances immersive media with interactive choices, allowing viewers to experience the allure and alienation of commodified emotions. This design invites reflection: How does the trafficking of emotions affect our identities and connections with others? </p>
+
+<p>The journey prompts us to consider our world, in which digital interfaces increasingly mediate emotions. The narrative raises the question: In a future shaped by convenience and control, could we retain our true humanity? The work encourages active participation and invites viewers to question the costs of the commodification of emotion by combining narrative and interactivity, both in Mayer's world and in our own. </p>
+        <button class="start-btn" onclick="showEnd()">Next</button>
+      `;
+    }
+
+    function showEnd() {
+      document.getElementById('storyPopupContent').innerHTML = `
+        <h3>🎉 Section 3 - The Optimist's Glow</h3>
+       <p>Thank you for exploring this story. Reflect on what these emotions mean to you.</p>
+        <button class="next-btn" onclick="closeStoryPopup()">Close</button>
+      `;
+    }
+    function closeStoryPopup() {
+      document.getElementById('story-popup').classList.add('hidden');
+      document.getElementById('storyPopupContent').innerHTML = '';
+    }
+  </script>
+</body>
+</html>
